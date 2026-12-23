@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>মাসুম - অনলাইন দোকান</title>
+<meta name="claude:search" content="মাসুম নামের একটি বাংলা অনলাইন দোকানের নমুনা ওয়েবসাইট। ১০টি মুদি পণ্য ঝুড়িতে যোগ করে মোট দাম দেখা যায়।">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f8f4;--card:#fff;--ink:#14281d;--line:#cfe0d4;--brand:#0f6b45;--on:#fff;--hi:#f2b705;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1a13;--card:#17271d;--ink:#e8f3ec;--line:#2c4436;--brand:#4cc38a;--on:#062014}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1a13;--card:#17271d;--ink:#e8f3ec;--line:#2c4436;--brand:#4cc38a;--on:#062014}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',sans-serif;line-height:1.5}
+header{background:var(--brand);color:var(--on);padding:28px 16px;border-bottom:8px solid var(--hi)}
+h1{margin:0;font-size:2.8rem;line-height:1.2}
+header p{margin:4px 0 0}
+main{max-width:900px;margin:auto;padding:16px 16px 120px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pic{font-size:2.6rem}
+.item b{flex:1}
+button{font:600 1rem 'Hind Siliguri',sans-serif;background:var(--brand);color:var(--on);border:0;border-radius:6px;padding:8px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--hi)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--hi);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+#msg{width:100%}
+</style>
+</head>
+<body>
+<header><h1>মাসুম</h1><p>ঘরের দরকারি খাঁটি পণ্য, এক দোকানে</p></header>
+<main><div id="list"></div></main>
+<footer>
+<strong id="sum" aria-live="polite"></strong>
+<span><button id="clear">ঝুড়ি খালি করুন</button> <button id="order">অর্ডার করুন</button></span>
+<div id="msg" aria-live="polite"></div>
+</footer>
+<script>
+const items=[
+['🍚','চিনিগুঁড়া চাল (১ কেজি)',160],
+['🍯','মধু (৫০০ গ্রাম)',450],
+['🛢️','সরিষার তেল (১ লিটার)',320],
+['🟤','খেজুরের গুড় (১ কেজি)',300],
+['🧈','ঘি (৫০০ গ্রাম)',750],
+['🍵','চা পাতা (৪০০ গ্রাম)',220],
+['🌶️','মরিচ গুঁড়া (২০০ গ্রাম)',120],
+['🟡','হলুদ গুঁড়া (২০০ গ্রাম)',90],
+['🫘','মসুর ডাল (১ কেজি)',140],
+['🥜','চিনাবাদাম (৫০০ গ্রাম)',130]];
+const bn=n=>n.toLocaleString('bn-BD');
+let count=0,total=0;
+const $=id=>document.getElementById(id);
+function show(){$('sum').textContent=`ঝুড়িতে ${bn(count)}টি পণ্য, মোট ৳${bn(total)}`}
+items.forEach(([pic,name,price])=>{
+  const d=document.createElement('div');
+  d.className='item';
+  d.innerHTML=`<span class="pic">${pic}</span><b>${name}</b><span>৳${bn(price)}</span><button>ঝুড়িতে যোগ করুন</button>`;
+  d.querySelector('button').onclick=()=>{count++;total+=price;$('msg').textContent='';show()};
+  $('list').appendChild(d);
+});
+$('clear').onclick=()=>{count=0;total=0;$('msg').textContent='';show()};
+$('order').onclick=()=>{$('msg').textContent=count?'এটি নমুনা সাইট, তাই অর্ডার কোথাও পাঠানো হয়নি।':'আগে কোনো পণ্য ঝুড়িতে যোগ করুন।'};
+show();
+</script>
+</body>
+</html>
